@@ -1,17 +1,32 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card"
+import { useState } from 'react'
+import toast from 'react-hot-toast'
+import ReservationForm from '../components/ui/reservation/ReservationForm'
+import { createReservation } from '../lib/api'
 
 const NewReservation = () => {
-  // Renders the page for creating a new reservation.
+  const [loading, setLoading] = useState(false)
+
+  const handleSubmit = async (form) => {
+    setLoading(true)
+
+    try {
+      await createReservation(form)
+      toast.success('Reservation created successfully')
+    } catch (error) {
+      toast.error(error.response?.message || error.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
-    <Card className="shadow-sm">
-      <CardHeader>
-        <CardTitle className="text-2xl">Create a new reservation</CardTitle>
-        <CardDescription>This page is ready for a reservation form.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-sm text-slate-600">Add your reservation details here when the form is built.</p>
-      </CardContent>
-    </Card>
+    <div className="space-y-4">
+      <ReservationForm
+        onSubmit={handleSubmit}
+        submitLabel="Create reservation"
+        loading={loading}
+      />
+    </div>
   )
 }
 
