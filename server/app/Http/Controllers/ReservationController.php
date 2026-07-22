@@ -17,6 +17,17 @@ class ReservationController extends Controller
         ]);
     }
 
+    public function statistics(): JsonResponse
+{
+    return response()->json([
+        'success' => true,
+        'data' => [
+            'confirmed_bookings' => Reservation::where('status', 'Confirmed')->count(),
+            'pending_requests' => Reservation::where('status', 'Pending')->count(),
+        ],
+    ]);
+}
+
     public function store(StoreReservationRequest $request): JsonResponse
     {
         $reservation = Reservation::create($request->validated());

@@ -7,8 +7,29 @@ import {
   CardHeader,
   CardTitle,
 } from "../components/ui/card";
+import { useEffect, useState } from "react";
+import { getDashboardStatistics } from "../lib/api";
 
 const Home = () => {
+  const [statistics, setStatistics] = useState({
+    confirmed_bookings: 0,
+    pending_requests: 0,
+  });
+
+  async function loadStatistics() {
+    try {
+      const data = await getDashboardStatistics();
+      setStatistics(data);
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to load dashboard statistics.");
+    }
+  }
+
+  useEffect(() => {
+    loadStatistics();
+  }, []);
+
   // Quick toast check for development testing.
   const handleLogin = () => {
     console.log("Login triggered from the home page.");
@@ -59,9 +80,8 @@ const Home = () => {
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
             <p className="font-medium text-slate-900">Today’s overview</p>
             <ul className="mt-2 space-y-2">
-              <li>• 12 confirmed bookings</li>
-              <li>• 3 pending requests</li>
-              <li>• 2 tables available</li>
+              <li>• {statistics.confirmed_bookings} confirmed bookings</li>
+              <li>• {statistics.pending_requests} pending requests</li>
             </ul>
           </div>
         </CardContent>

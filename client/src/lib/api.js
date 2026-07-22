@@ -25,6 +25,11 @@ export async function getReservations() {
   return response.data;
 }
 
+export async function getDashboardStatistics() {
+  const response = await request("/reservations/statistics");
+  return response.data;
+}
+
 export async function getReservation(id) {
   const response = await request(`/reservations/${id}`);
   return response.data;
