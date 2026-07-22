@@ -1,29 +1,45 @@
-import toast from "react-hot-toast"
-import { Button } from "../components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card"
+import toast from "react-hot-toast";
+import { Button } from "../components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../components/ui/card";
 
 const Home = () => {
   // Quick toast check for development testing.
-  const handleToastTest = () => {
-    console.log("Toast test triggered from the home page.")
-    toast.success("Toast test worked!")
-  }
+  const handleLogin = () => {
+    console.log("Login triggered from the home page.");
+    toast.success("Login test worked!");
+  };
+
+  const handleCreateAccount = () => {
+    console.log("Create Account triggered from the home page.");
+    toast.success("Account creation test worked!");
+  };
 
   return (
     <div className="space-y-4">
       <Card className="shadow-sm">
         <CardHeader className="space-y-3">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-amber-600">Reservation dashboard</p>
-          <CardTitle className="text-3xl leading-tight">Welcome to Certi Resto</CardTitle>
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-amber-600">
+            Reservation dashboard
+          </p>
+          <CardTitle className="text-3xl leading-tight">
+            Welcome to Certi Resto Admin Panel
+          </CardTitle>
           <CardDescription className="max-w-2xl text-base">
-            Manage table bookings with a simple and calm experience for guests, staff, and restaurant owners.
+            Manage table bookings with a simple and calm experience for guests,
+            staff, and restaurant owners.
           </CardDescription>
         </CardHeader>
 
         <CardContent className="flex flex-wrap gap-3">
-          <Button onClick={handleToastTest}>Test toast</Button>
-          <Button variant="outline" onClick={() => console.log("Home button clicked")}>
-            Log test
+          <Button onClick={handleLogin}>Log in</Button>
+          <Button variant="outline" onClick={handleCreateAccount}>
+            Create Account
           </Button>
         </CardContent>
       </Card>
@@ -31,9 +47,12 @@ const Home = () => {
       <Card className="shadow-sm">
         <CardContent className="grid gap-4 py-6 md:grid-cols-[1.4fr_0.8fr] md:items-center">
           <div className="space-y-3">
-            <h2 className="text-2xl font-semibold text-slate-900">Plan your next service with ease</h2>
+            <h2 className="text-2xl font-semibold text-slate-900">
+              Plan your next service with ease
+            </h2>
             <p className="text-sm leading-6 text-slate-600">
-              Keep reservations organized, create new bookings quickly, and review upcoming visits from one clean dashboard.
+              Keep reservations organized, create new bookings quickly, and
+              review upcoming visits from one clean dashboard.
             </p>
           </div>
 
@@ -48,7 +67,7 @@ const Home = () => {
         </CardContent>
       </Card>
     </div>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;
